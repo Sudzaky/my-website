@@ -9,20 +9,17 @@
   font-optical-sizing: auto;
 }
 
-span,
-p {
+span, p {
   line-height: 20px;
 }
 
 :root {
-  --sides-offset: 8rem;
-
-  @media screen and (width <=1024px) {
-    --sides-offset: 6rem;
-  }
-
-  @media screen and (width <=768px) {
+  --sides-offset: 6rem;
+  @media screen and (width <= 1024px) {
     --sides-offset: 4rem;
+  }
+  @media screen and (width <= 768px) {
+    --sides-offset: 2.5rem;
   }
 }
 
@@ -38,20 +35,24 @@ a {
 /* <------------------ HEADER STYLES ------------------> */
 
 header {
+  display: flex;
+  flex-direction: column;
   background: white;
   border-bottom: 1px solid #ddd;
-}
-
-.top-bar {
-  text-align: center;
-  background: black;
-  color: white;
-  padding: 10px 0;
-
-  a {
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px var(--sides-offset);
+    text-align: center;
+    width: 100%;
+    background: black;
     color: white;
-    text-decoration: underline;
+    a {
+      color: white;
+      text-decoration: underline;
+    }
   }
+  
 }
 
 .navbar {
@@ -60,6 +61,9 @@ header {
   align-items: center;
   padding: 2rem var(--sides-offset);
 
+  @media screen and (width <= 1024px) {
+    justify-content: space-between;
+  }
   .logo {
     font-size: 2rem;
   }
@@ -69,17 +73,26 @@ header {
     display: flex;
     gap: 20px;
     padding: 0 2rem;
-
+    @media screen and (width <= 1024px) {
+      display: none;
+    }
     li {
       white-space: nowrap;
     }
   }
-
   .search-cart {
     display: flex;
     column-gap: 0.5rem;
     width: 100%;
-
+    .search-btn {
+      display: none;
+    }
+    @media screen and (width <= 1024px) {
+      width: fit-content;
+      .search-btn {
+        display: block;
+      }
+    }
     input {
       background: transparent;
       border: none;
@@ -95,16 +108,19 @@ header {
       cursor: pointer;
       margin-left: 0.75rem;
     }
-
     .search-input {
       display: flex;
       flex-direction: row;
       gap: 0.25rem;
       padding: 8px 16px;
       border-radius: 10rem;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.1);
       width: 100%;
+      @media screen and (width <= 1024px) {
+        display: none;
+      }
     }
+
   }
 }
 
@@ -116,8 +132,7 @@ header {
   align-items: center;
   padding: 0 var(--sides-offset);
   background: #f2f0f1;
-
-  @media screen and (width <=1024px) {
+  @media screen and (width <= 1024px) {
     & {
       flex-direction: column;
     }
@@ -129,81 +144,92 @@ header {
   flex-direction: column;
   align-items: start;
   row-gap: 0.5rem;
-}
-
-.hero-titles {
-  display: flex;
-  flex-direction: column;
-  line-height: 4rem;
-}
-
-.hero-content h1 {
-  font-family: "Oswald", serif;
-  font-weight: bold;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-size: clamp(2rem, 1.4576rem + 2.7119vw, 4rem);
-
-}
-
-.hero-content p {
-  font-size: 1rem;
-  margin-bottom: 20px;
-}
-
-.shop-now {
-  display: inline-block;
-  padding: 16px 48px;
-  background: black;
-  color: white;
-  border-radius: 10rem;
-}
-
-.stats {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-
-  p {
+  width: 100%;
+  .hero-titles {
     display: flex;
     flex-direction: column;
-    margin: 10px 20px 0 0;
-
-    &:not(:last-child) {
-      border-right: 1px solid rgba(0, 0, 0, 0.1);
-      padding-right: 1rem;
-    }
-
-    small {
-      font-weight: 300;
-      opacity: 0.6;
-
-    }
-
-    b {
-      font-size: clamp(1.5rem, 1.0932rem + 2.0339vw, 3rem);
+    @media screen and (width <= 1024px) {
+      margin-top: 2rem;
     }
   }
-
-  @media screen and (width <=1024px) {
-    & {
-
-      /* flex-direction: column;
-      row-gap: 1rem;
-      flex-wrap: wrap; */
-      p {
-        border: none !important;
+  h1 {
+    font-family: "Oswald", serif;
+    font-weight: bold;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: clamp(2rem, 0.9153rem + 5.4237vw, 6rem);
+    line-height: 7rem;
+    @media screen and (width <= 1024px) {
+      line-height: 3rem;
+    }
+  }
+  p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  .shop-now {
+    display: inline-block;
+    padding: 16px 48px;
+    background: black;
+    color: white;
+    border-radius: 10rem;
+    margin-bottom: 3rem;
+  }
+  .stats {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  
+    p {
+      display: flex;
+      flex-direction: column;
+      margin: 10px 20px 0 0;
+  
+      &:not(:last-child) {
+        border-right: 1px solid rgba(0, 0, 0, 0.1);
+        padding-right: 1rem;
+      }
+      small {
+        font-weight: 300;
+        opacity: 0.6;
+        
+      }
+      b {
+        font-size: clamp(1.5rem, 1.0932rem + 2.0339vw, 3rem);
+      }
+    }
+    @media screen and (width <= 1024px) {
+      & {
+        /* flex-direction: column;
+        row-gap: 1rem;
+        flex-wrap: wrap; */
+        p {
+          border: none !important;
+        }
       }
     }
   }
 }
 
-.hero-image img {
+
+
+
+.hero-image {
   position: relative;
-  transform: translateY(7px);
+  img {
+  position: relative;
+  transform: translateY(4px);
+    @media screen and (width <= 1024px) {
+      width: 100%;
+    }
+  }
 }
 
 .logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1rem;
   font-weight: bold;
   font-style: normal;
   font-family: "Oswald", serif;
@@ -221,33 +247,25 @@ header {
 
 .star1 {
   position: absolute;
-  top: 50%;
-  left: 60%;
-  transform: translate(-20%, 40%);
-  width: 120px;
-  height: auto;
+  top: 30%;
+  left: 5%;
+  svg {
+    width: clamp(2rem, 1.322rem + 3.3898vw, 4.5rem) !important;
+    height: clamp(2rem, 1.322rem + 3.3898vw, 4.5rem) !important;
+  }
 }
 
-.star1 img {
-  width: 50px;
-  height: auto;
-  opacity: 1;
-}
 
 .star2 {
   position: absolute;
-  top: 50%;
-  left: 60%;
-  transform: translate(500%, -250%);
-  width: 120px;
-  height: auto;
+  top: 10%;
+  right: 5%;
+  svg {
+    width: clamp(4.75rem, 4.2754rem + 2.3729vw, 6.5rem) !important;
+    height: clamp(4.75rem, 4.2754rem + 2.3729vw, 6.5rem) !important;
+  }
 }
 
-.star2 img {
-  width: 100px;
-  height: auto;
-  opacity: 1;
-}
 
 /* <------------------ LOGOS BAR STYLES ------------------> */
 
@@ -294,11 +312,10 @@ header {
 .arrivals-list {
   display: flex;
   flex-direction: row;
-
-  @media screen and (width <=1550px) {
-    overflow-x: auto;
+  @media screen and (width <= 1550px) {
+    overflow-x: hidden;
+    overflow-y: hidden;
   }
-
   gap: 3rem;
   width: 100%;
 }
@@ -327,12 +344,10 @@ header {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-
   .arrivals-list-item__start-and-price-container {
     display: flex;
     align-items: center;
     column-gap: 0.5rem;
-
     span {
       font-size: 1.25rem;
     }
@@ -406,7 +421,6 @@ header {
   padding: 3rem;
   border-radius: 2rem;
   background: rgba(240, 240, 240, 1);
-
   span {
     font-size: clamp(2rem, 1.4576rem + 2.7119vw, 4rem);
     font-family: "Oswald", serif;
@@ -417,10 +431,8 @@ header {
     text-align: center;
     line-height: 4rem;
   }
-
   .dress-styles-grid {
     width: 100%;
-
     @media screen and (width > 1024px) {
       display: grid;
       gap: 2rem;
@@ -428,7 +440,7 @@ header {
       grid-template-areas: "a a a a a b b b b b b b" "c c c c c c c d d d d d";
     }
 
-    @media screen and (width <=1024px) {
+    @media screen and (width <= 1024px) {
       display: flex;
       flex-direction: column;
       gap: 2rem;
@@ -439,32 +451,27 @@ header {
       border-radius: 2rem;
       height: 250px;
       background: #9c9494;
-
       &:nth-child(1) {
         grid-area: a;
         background-image: url("../images/dress-style-1.png");
         background-position: -75% center;
       }
-
       &:nth-child(3) {
         grid-area: c;
         background-image: url("../images/dress-style-3.png");
         background-position: center;
       }
-
       &:nth-child(2) {
         grid-area: b;
         background-image: url("../images/dress-style-2.png");
         background-position: 20% center;
       }
-
       &:nth-child(4) {
         grid-area: d;
         background-image: url("../images/dress-style-4.png");
         background-position: center;
       }
     }
-
     span {
       font-size: 1.75rem;
       font-weight: bold;
@@ -499,8 +506,7 @@ header {
   flex-wrap: nowrap;
   position: relative;
   padding: 0.5rem 0.25rem;
-
-  @media screen and (width <=1550px) {
+  @media screen and (width <= 1550px) {
     overflow-x: auto;
   }
 }
@@ -552,8 +558,7 @@ header {
 .customers-item-blured:nth-child(1) {
   top: 0;
   right: 102%;
-
-  @media screen and (width <=1024px) {
+  @media screen and (width <= 1024px) {
     display: none;
   }
 }
@@ -561,8 +566,7 @@ header {
 .customers-item-blured:nth-child(5) {
   top: 0;
   left: 102%;
-
-  @media screen and (width <=1024px) {
+  @media screen and (width <= 1024px) {
     display: none;
   }
 }
@@ -571,7 +575,6 @@ header {
 
 .footer-upper-block-container {
   padding: 0 var(--sides-offset);
-
   .footer-upper-block {
     display: flex;
     justify-content: space-between;
@@ -581,11 +584,10 @@ header {
     align-items: start;
     transform: translateY(50%);
 
-    @media screen and (width <=1160px) {
+    @media screen and (width <= 1160px) {
       flex-direction: column;
       row-gap: 1rem;
     }
-
     h1 {
       font-size: clamp(2rem, 1.4576rem + 2.7119vw, 4rem);
       font-family: "Oswald", serif;
@@ -595,33 +597,27 @@ header {
       color: white;
       max-width: 18ch;
     }
-
     div {
       display: flex;
       flex-direction: column;
       gap: 1rem;
-
-      @media screen and (width <=1160px) {
+      @media screen and (width <= 1160px) {
         width: 100%;
       }
-
       .footer-upper-block__input {
         position: relative;
-
         input {
           border: none;
           padding: 1.25rem 4rem;
           border-radius: 10rem;
           outline: none;
         }
-
         div {
           position: absolute;
           top: 30%;
           left: 6.5%;
         }
       }
-
       button {
         padding: 1.25rem 4rem;
         border: none;
@@ -637,7 +633,6 @@ footer {
   width: 100%;
   padding: 4rem var(--sides-offset);
   background: rgba(240, 240, 240, 1);
-
   .separator {
     margin: 2rem 0;
   }
@@ -647,20 +642,17 @@ footer {
     margin: 6rem 0 2rem 0;
     row-gap: 1.5rem;
     column-gap: 2rem;
-
-    @media screen and (width <=1160px) {
+    @media screen and (width <= 1160px) {
       flex-direction: column;
       margin-top: 10rem;
     }
-
     .footer-content-block__links-group {
       width: 100%;
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
       justify-content: space-between;
-      row-gap: 2rem;
-
+      row-gap: 2rem; 
       ul {
         display: flex;
         flex-direction: column;
@@ -671,7 +663,6 @@ footer {
           &:not(:nth-child(1)) {
             color: rgba(7, 6, 6, 0.6);
           }
-
           &:nth-child(1) {
             margin-bottom: 0.5rem;
             letter-spacing: 0.125rem;
@@ -681,36 +672,27 @@ footer {
         }
       }
     }
-
-    &>div {
+    & > div {
       display: flex;
       flex-direction: column;
       gap: 1rem;
-
       h1 {
         font-family: "Oswald", serif;
         font-optical-sizing: auto;
         font-style: normal;
         font-weight: bold;
-        font-size: clamp(1.5rem, 0.9576rem + 2.7119vw, 3.5rem);
-        ;
+        font-size: font-size: clamp(1.5rem, 0.9576rem + 2.7119vw, 3.5rem);;
       }
-    }
-
-      &>p {
+      & > p {
         max-width: 248px;
-
-        @media screen and (width <=1160px) {
+        @media screen and (width <= 1160px) {
           max-width: none;
         }
-
         color: rgba(0, 0, 0, 0.6);
       }
-
       .footer-icons-list {
         display: flex;
         gap: 0.75rem;
-
         li {
           display: flex;
           justify-content: center;
@@ -720,12 +702,10 @@ footer {
           border-radius: 999px;
           border: 1px solid rgba(0, 0, 0, 0.2);
           background: white;
-
           a {
             height: fit-content;
             transform: translateY(15%);
           }
-
           &:nth-child(2) {
             background: #000;
           }
@@ -738,22 +718,18 @@ footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    @media screen and (width <=1160px) {
+    @media screen and (width <= 1160px) {
       flex-direction: column;
       row-gap: 1rem;
       justify-content: center;
-      align-items: center;
+      align-items:center;
     }
-
     p {
       color: rgba(0, 0, 0, 0.6);
     }
-
     ul {
       display: flex;
       gap: 0.75rem;
-
       li {
         display: flex;
         justify-content: center;
@@ -764,58 +740,53 @@ footer {
       }
     }
   }
+}
 
-
-  /* Медіа-запити для маленьких екранів */
-  @media (max-width: 390px) {
-    .container {
-      padding: 10px;
-    }
-
-    .top-bar {
-      font-size: 10px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .hero-titles h1 {
-      font-size: 16px;
-      line-height: 0%;
-    }
-
-    .navbar {
-      width: 390px;
-      max-height: 390px;
-    }
-
-    .logo {
-      width: 390px;
-      max-height: 390px;
-    }
-
-    .nav-links {
-      width: 390px;
-      max-height: 390px;
-    }
-
-    .search-cart {
-      width: 390px;
-      max-height: 390px;
-    }
-
-    .shop-now-btn {
-      padding: 10px;
-      font-size: 14px;
-    }
-
-    .header {
-      flex-direction: column;
-      padding: 5px;
-    }
-
-    .hero img {
-      width: 390px;
-      max-height: 390px;
-    }
+/* Медіа-запити для маленьких екранів */
+@media (max-width: 390px) {
+  .container {
+    padding: 10px;
   }
+  .top-bar {
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-titles h1 {
+    font-size: 16px;
+    line-height: 0%;
+  }
+
+  .navbar {
+    width: 390px;
+    max-height: 390px;
+  }
+  .logo {
+    width: 390px;
+    max-height: 390px;
+  }
+  .nav-links {
+    width: 390px;
+    max-height: 390px;
+  }
+  .search-cart {
+    width: 390px;
+    max-height: 390px;
+  }
+
+  .shop-now-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .header {
+    flex-direction: column;
+    padding: 5px;
+  }
+
+  .hero img {
+    width: 390px;
+    max-height: 390px;
+  }
+}
