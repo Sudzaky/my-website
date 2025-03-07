@@ -8,10 +8,10 @@ const arrayOfTopSellingItems = document.querySelectorAll(
 const prices = [];
 arrayOfTopSellingItems.forEach(el => prices.push(Number(el.querySelector('.arrivals-list-item-price span:nth-child(1)').innerHTML.slice(0, el.querySelector('span:nth-child(1)').innerHTML.length - 1))))
 
-discountInput.addEventListener("change", (event) => {
+discountInput.addEventListener("input", (event) => {
   const inptValue = Number(event.target.value);
   if (inptValue < 1 || inptValue > 54) {
-    return discountButton.setAttribute('disabled', 'false')
+    return discountButton.setAttribute('disabled', 'true')
   } else {
     return discountButton.removeAttribute('disabled')
   };
