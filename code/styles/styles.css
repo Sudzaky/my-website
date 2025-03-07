@@ -12,17 +12,21 @@
 @font-face {
   font-family: "Integral CF Regular";
   src: url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.eot");
-  src: url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.eot?#iefix")format("embedded-opentype"),
-  url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.woff2")format("woff2"),
-  url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.woff")format("woff"),
-  url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.ttf")format("truetype"),
-  url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.svg#Integral CF Regular")format("svg");
+  src: url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.eot?#iefix")
+      format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.woff2")
+      format("woff2"),
+    url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.woff")
+      format("woff"),
+    url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.ttf")
+      format("truetype"),
+    url("https://db.onlinewebfonts.com/t/f1fcc5aed1e20fc0cdb9f8a7573625bd.svg#Integral CF Regular")
+      format("svg");
 }
 
-
-span, p {
+span,
+p {
   line-height: 20px;
-
 }
 
 :root {
@@ -34,7 +38,6 @@ span, p {
     --sides-offset: 2.5rem;
   }
 }
-
 
 a {
   color: black;
@@ -60,7 +63,6 @@ header {
       text-decoration: underline;
     }
   }
-  
 }
 
 .navbar {
@@ -129,7 +131,6 @@ header {
         display: none;
       }
     }
-
   }
 }
 
@@ -158,7 +159,7 @@ header {
     font-family: "Integral CF Regular";
     font-size: clamp(2.25rem, 1.6rem + 2.6667vw, 4rem);
     line-height: clamp(2rem, 1.2571rem + 3.0476vw, 4rem);
-    text-wrap:balance;
+    text-wrap: balance;
     @media screen and (width <= 1024px) {
       margin-top: 2rem;
     }
@@ -205,12 +206,9 @@ header {
           display: none;
         }
       }
-      
     }
 
-
     @media screen and (width <= 1024px) {
-    
       p {
         gap: 0.25rem;
       }
@@ -224,14 +222,11 @@ header {
   }
 }
 
-
-
-
 .hero-image {
   position: relative;
   img {
-  position: relative;
-  transform: translateY(4px);
+    position: relative;
+    transform: translateY(4px);
     @media screen and (width <= 1024px) {
       width: 100%;
     }
@@ -259,9 +254,6 @@ header {
   }
 }
 
-
-
-
 .star1 {
   position: absolute;
   top: 30%;
@@ -272,7 +264,6 @@ header {
   }
 }
 
-
 .star2 {
   position: absolute;
   top: 10%;
@@ -282,7 +273,6 @@ header {
     height: clamp(4.75rem, 4.2754rem + 2.3729vw, 6.5rem) !important;
   }
 }
-
 
 /* <------------------ LOGOS BAR STYLES ------------------> */
 
@@ -343,6 +333,23 @@ header {
   align-items: center;
   width: 100%;
   padding: 2rem var(--sides-offset);
+  .type-discount-group {
+    input,
+    button {
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      outline: none;
+      border: 1px solid #ddd;
+      border-radius: 0.25rem;
+    }
+    button {
+      cursor: pointer;
+      transition: background 0.5s ease;
+      &:hover {
+        background: #ebebeb;
+      }
+    }
+  }
 }
 
 .arrivals-block h1 {
@@ -417,7 +424,9 @@ header {
   margin-top: 2rem;
   cursor: pointer;
   transition: background-color 0.5s ease;
-  &:hover {background-color: rgba(0, 0, 0, 0.05);}
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
 }
 
 .separator {
@@ -446,7 +455,6 @@ header {
     font-weight: bold;
     margin: 0rem 0 3rem 0;
     text-align: center;
-
   }
   .dress-styles-grid {
     width: 100%;
@@ -482,7 +490,6 @@ header {
         grid-area: c;
         background-image: url("../images/dress-style-3.png");
         background-size: cover;
-
       }
       &:nth-child(2) {
         grid-area: b;
@@ -576,18 +583,18 @@ header {
   filter: blur(0.125rem);
 }
 
-.customers-item-blured:nth-child(1) {
+.customers-item-blured:first-child {
   top: 0;
   right: 102%;
-  @media screen and (width <= 1024px) {
+  @media screen and (width <= 1565px) {
     display: none;
   }
 }
 
-.customers-item-blured:nth-child(5) {
+.customers-item-blured:last-child {
   top: 0;
   left: 102%;
-  @media screen and (width <= 1024px) {
+  @media screen and (width <= 1565px) {
     display: none;
   }
 }
@@ -604,8 +611,6 @@ header {
     padding: 2rem 4rem;
     align-items: start;
     transform: translateY(50%);
-
-
 
     @media screen and (width <= 1160px) {
       flex-direction: column;
@@ -633,16 +638,21 @@ header {
       }
       .footer-upper-block__input {
         position: relative;
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        width: 100%;
+        padding: 1.25rem 2rem;
+        border-radius: 10rem;
+        width: 100%;
+        background: white;
         input {
           border: none;
-          padding: 1.25rem 4rem;
-          border-radius: 10rem;
           outline: none;
+          width: 100%;
         }
         div {
-          position: absolute;
-          top: 30%;
-          left: 6.5%;
+          width: auto;
         }
       }
       button {
@@ -679,7 +689,7 @@ footer {
       flex-direction: row;
       flex-wrap: wrap;
       justify-content: space-between;
-      row-gap: 2rem; 
+      row-gap: 2rem;
       @media screen and (width <= 768px) {
         display: grid;
         grid-template: 1fr 1fr / 1fr 1fr;
@@ -752,7 +762,7 @@ footer {
       flex-direction: column;
       row-gap: 1rem;
       justify-content: center;
-      align-items:center;
+      align-items: center;
     }
     p {
       color: rgba(0, 0, 0, 0.6);
